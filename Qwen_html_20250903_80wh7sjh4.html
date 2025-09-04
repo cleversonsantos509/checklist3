@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHECKLIST MECÂNICO PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-light: #0077ff;
+      --primary-dark: #003d82;
+      --accent: #00a651;
+      --accent-light: #28c76f;
+      --gray: #6c757d;
+      --gray-light: #f8f9fa;
+      --gray-lighter: #e9ecef;
+      --white: #ffffff;
+      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+      --border: 1px solid #dee2e6;
+    }
+
+    .dark-mode {
+      --primary: #0d6efd;
+      --primary-light: #1a7dff;
+      --primary-dark: #004aad;
+      --accent: #1d9a5c;
+      --accent-light: #28c76f;
+      --gray: #adb5bd;
+      --gray-light: #212529;
+      --gray-lighter: #343a40;
+      --white: #1e1e1e;
+      background: #121212;
+      color: #e9ecef;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      transition: var(--transition);
+    }
+
+    .dark-mode body {
+      background: #121212;
+      color: #e9ecef;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 28px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+    }
+
+    .toggle-dark {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .header-info {
+      padding: 24px;
+      background: var(--gray-light);
+      border-bottom: var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+    }
+
+    .form-group input, .form-group select {
+      padding: 12px;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+    }
+
+    .search-container {
+      padding: 20px 24px;
+      background: white;
+      border-bottom: var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    #searchInput {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      border: 2px solid var(--primary-light);
+      border-radius: 50px;
+      font-size: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    #searchInput:focus {
+      outline: none;
+      border-color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .progress-container {
+      margin: 16px 24px;
+      background: var(--gray-lighter);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #00c771);
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 10px;
+    }
+
+    .summary {
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 12px 0 20px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 0 24px 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .section {
+      background: var(--gray-light);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      padding: 18px;
+      border: 1px solid var(--gray-lighter);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: var(--transition);
+    }
+
+    .section h3 {
+      margin: 0 0 14px 0;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+    }
+
+    .section h3 i {
+      color: var(--primary);
+      background: rgba(0, 86, 179, 0.1);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed #e9ecef;
+      font-weight: bold;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .item input[type="checkbox"] {
+      margin-right: 12px;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+    }
+
+    .item label {
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .item:hover label {
+      color: var(--primary);
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: #25D366;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+      transition: var(--transition);
+      margin: 20px auto 30px;
+      text-transform: uppercase;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da856;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      background: var(--gray-lighter);
+      color: var(--gray);
+      font-size: 0.9rem;
+      border-top: var(--border);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .no-match {
+      text-align: center;
+      color: #d9534f;
+      padding: 30px;
+      font-style: italic;
+      background: #f8d7da;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .nav-sections {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px 24px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: thin;
+    }
+
+    .nav-sections button {
+      background: var(--gray-light);
+      border: 1px solid var(--gray-lighter);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .nav-sections button:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .content::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+
+    .dark-mode .content::-webkit-scrollbar-track {
+      background: #333;
+    }
+
+    .dark-mode .content::-webkit-scrollbar-thumb {
+      background: #555;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 12px;
+        border-radius: 12px;
+      }
+
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-sections {
+        padding: 10px;
+      }
+
+      .nav-sections button {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-tools logo"></i> CHECKLIST MECÂNICO PRO</h1>
+      <button class="toggle-dark" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+      </button>
+    </header>
+
+    <div class="header-info">
+      <div class="form-grid">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Mecânico</label>
+          <input type="text" id="mecanico" placeholder="NOME COMPLETO" oninput="this.value = this.value.toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-car"></i> Modelo</label>
+          <input type="text" id="modelo" placeholder="EX: COROLLA 2.0" oninput="this.value = this.value.toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-id-card"></i> Placa</label>
+          <input type="text" id="placa" placeholder="ABC-1234" oninput="this.value = this.value.toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tachometer-alt"></i> KM</label>
+          <input type="number" id="km" placeholder="85000">
+        </div>
+        <div class="form-group">
+          <label><i class="far fa-calendar"></i> Data</label>
+          <input type="date" id="data">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-user-tag"></i> Cliente</label>
+          <input type="text" id="cliente" placeholder="NOME DO CLIENTE" oninput="this.value = this.value.toUpperCase()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegação por seções -->
+    <div class="nav-sections" id="nav-sections">
+      <!-- Preenchido dinamicamente -->
+    </div>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="BUSCAR PEÇA: ÓLEO, FREIO, BATERIA..." onkeyup="pesquisarPecas()" oninput="this.value = this.value.toUpperCase()">
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="summary" id="summary">
+      ✅ 0 DE 1400+ PEÇAS VERIFICADAS.
+    </div>
+
+    <div class="content" id="checklist">
+      <!-- Gerado dinamicamente -->
+    </div>
+
+    <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+      <i class="fab fa-whatsapp"></i> ENVIAR CHECKLIST PELO WHATSAPP
+    </button>
+
+    <div class="footer">
+      © 2025 CHECKLIST MECÂNICO PRO | SISTEMA DE INSPEÇÃO TÉCNICA
+    </div>
+  </div>
+
+  <script>
+    const pecasPorSecao = {
+      "Motor": [
+        "BLOCO DO MOTOR", "CABEÇOTE", "PISTÕES", "BIELA", "VIRABREQUIM", "COMANDO DE VÁLVULAS", "CORRENTE DE COMANDO", "CORREIA DENTADA", "POLIA DO VIRABREQUIM", "TENSOR DA CORREIA", 
+        "BOMBA D'ÁGUA", "TERMOSTATO", "RADIADOR", "VENTOINHA DO RADIADOR", "MANGUEIRAS DO SISTEMA DE ARREFECIMENTO", "RESERVATÓRIO DE EXPANSÃO", "TAMPA DO RESERVATÓRIO DE EXPANSÃO", 
+        "TAMPA DO RADIADOR", "VÁLVULA TERMOSTÁTICA", "SENSOR DE TEMPERATURA", "COLETOR DE ADMISSÃO", "COLETOR DE ESCAPE", "JUNTA DO CABEÇOTE", "JUNTA DO CÁRTER", "CÁRTER DO ÓLEO", 
+        "BOMBA DE ÓLEO", "FILTRO DE ÓLEO", "VÁLVULA PCV", "TAMPA DE VÁLVULAS", "RETENTORES DE VÁLVULAS", "VÁLVULAS DE ADMISSÃO", "VÁLVULAS DE ESCAPE", "MOLAS DAS VÁLVULAS", 
+        "GUIAS DE VÁLVULAS", "BALANCINS", "EMPURRADORES (PUSH RODS)", "BIELAS", "ANÉIS DOS PISTÕES", "PINOS DOS PISTÕES", "VOLANTE DO MOTOR", "EMBREAGEM (DISCO)", "PLATÔ DA EMBREAGEM", 
+        "ROLAMENTO PILOTO", "SERVO DA EMBREAGEM", "CILINDRO MESTRE DA EMBREAGEM", "CILINDRO ESCRAVO", "FILTRO DE AR DE MOTOR", "FILTRO DE AR DE CABINE", "CAIXA DE AR", 
+        "SENSOR DE VAZÃO DE AR (MAF)", "SENSOR DE PRESSÃO DO COLETOR (MAP)", "BOMBA DE COMBUSTÍVEL", "FILTRO DE COMBUSTÍVEL", "BICOS INJETORES", "TRILHO DE INJEÇÃO", 
+        "PRESSURIZADOR DE COMBUSTÍVEL", "LINHA DE COMBUSTÍVEL", "SENSOR DE OXIGÊNIO (O2)", "SENSOR DE DETONAÇÃO", "BOBINA DE IGNIÇÃO", "VELAS DE IGNIÇÃO", "CABOS DE VELA", 
+        "DISTRIBUIDOR", "ROTOR DO DISTRIBUIDOR", "CARBURADOR", "BOMBA DE VÁCUO", "SENSOR DE POSIÇÃO DA BORBOLETA (TPS)", "ATUADOR DE MARCHA LENTA", "MOTOR DE PARTIDA", "ALTERNADOR", 
+        "RELÉ DO MOTOR DE PARTIDA", "SOLENÓIDE DO MOTOR DE PARTIDA", "CORREIA DO ALTERNADOR", "CORREIA DO AR-CONDICIONADO", "TENSIONADOR DE CORREIA", "POLIA LIVRE", 
+        "SENSOR DE ROTAÇÃO DO MOTOR (CKP)", "SENSOR DE POSIÇÃO DA ÁRVORE DE COMANDO (CMP)", "CÁRTER SECO", "SISTEMA DE TURBO", "INTERCOOLER", "VÁLVULA DE ALÍVIO DO TURBO", 
+        "ATUADOR DO TURBO", "TUBO DE ADMISSÃO DO TURBO", "TUBO DE ESCAPE DO TURBO", "CATALISADOR", "SILENCIOSO DIANTEIRO", "SILENCIOSO TRASEIRO", "TUBO DE ESCAPE", "FLANGE DO COLETOR", 
+        "SUPORTE DO MOTOR DIANTEIRO", "SUPORTE DO MOTOR TRASEIRO", "SUPORTE DO MOTOR LATERAL", "MANCAIS DO MOTOR", "PARAFUSOS DO CABEÇOTE", "PARAFUSOS DO VIRABREQUIM", 
+        "PARAFUSOS DAS BIELAS", "TAMPA DO DISTRIBUIDOR", "VARETA DO ÓLEO", "SENSOR DE NÍVEL DE ÓLEO", "SENSOR DE PRESSÃO DO ÓLEO", "LUZ DE ÓLEO NO PAINEL", "LUZ DE TEMPERATURA NO PAINEL", 
+        "LUZ DE INJEÇÃO", "LUZ DE BATERIA", "MÓDULO DE INJEÇÃO", "ECU (UNIDADE DE CONTROLE)", "CONECTOR DA BATERIA", "TERMINAL DA BATERIA", "BATERIA", "DRENO DO CÁRTER", 
+        "PARAFUSO DE DRENO DO CÁRTER COM JUNTA", "FILTRO DE AR DE CABINE", "MANGUEIRA DE VENTILAÇÃO DO CÁRTER", "VÁLVULA DE RETENÇÃO", "SENSOR DE NÍVEL DE COMBUSTÍVEL", "BOIA DO TANQUE", 
+        "TAMPA DO TANQUE DE COMBUSTÍVEL", "TRAVA DA TAMPA DO TANQUE", "SUPORTE DO ALTERNADOR", "SUPORTE DO MOTOR DE PARTIDA", "MANCAL DO VOLANTE", "DISCO DE EMBREAGEM DESGASTADO", 
+        "PLATÔ COM RISCO", "ROLAMENTO PILOTO TRAVADO", "FILTRO DE AR SUJO", "VELAS COM CARBONIZAÇÃO", "BOBINA COM FALHA", "SENSOR DE TEMPERATURA COM DEFEITO", "TERMOSTATO EMPERRADO", 
+        "RADIADOR COM VAZAMENTO", "VENTOINHA NÃO LIGA", "BOMBA D'ÁGUA COM VAZAMENTO", "CORREIA DENTADA DESGASTADA", "TENSOR COM FOLGA", "POLIA COM DESGASTE", "CÁRTER COM AMASSADO", 
+        "JUNTA DO CABEÇOTE QUEIMADA", "MOTOR BATENDO", "PERDA DE POTÊNCIA", "CONSUMO DE ÓLEO ELEVADO", "FUMAÇA NO ESCAPAMENTO", "ÓLEO NO ESCAPAMENTO", "COMBUSTÍVEL NO ÓLEO", 
+        "MOTOR SUPERAQUECIDO",
+
+        // 🔧 ÓLEOS
+        "ÓLEO DE MOTOR 0W16", "ÓLEO DE MOTOR 0W20", "ÓLEO DE MOTOR 5W20", "ÓLEO DE MOTOR 5W30", "ÓLEO DE MOTOR 5W40", "ÓLEO DE MOTOR 5W50",
+        "ÓLEO DE MOTOR 10W30", "ÓLEO DE MOTOR 10W40", "ÓLEO DE MOTOR 10W60", "ÓLEO DE MOTOR 15W40", "ÓLEO DE MOTOR 15W50", "ÓLEO DE MOTOR 20W50",
+        "ÓLEO DE MOTOR SINTÉTICO TOTAL", "ÓLEO DE MOTOR SINTÉTICO PARCIAL", "ÓLEO DE MOTOR MINERAL", "ÓLEO PARA MOTOR GDI", "ÓLEO PARA MOTOR TURBO",
+        "ÓLEO PARA MOTOR HÍBRIDO", "ÓLEO PARA MOTOR ELÉTRICO (REDUTOR)", "ÓLEO LOW SAPS (BAIXA CINZA)", "ÓLEO PARA MOTOR START-STOP", "ÓLEO COM BAIXA VOLATILIDADE",
+        "ÓLEO API SN PLUS", "ÓLEO API SP", "ÓLEO ACEA C2", "ÓLEO ACEA C3", "ÓLEO ILSAC GF-6", "ÓLEO PARA MOTOR DE ALTA PERFORMANCE",
+
+        // ✅ PEÇAS ADICIONAIS - MOTOR
+        "VÁLVULA DE CONTROLE DE AR OCIOSO (IACV)", "SENSOR DE PHASE (SENSOR DE FASE)", "RESISTOR DO VENTILADOR DO RADIADOR", 
+        "BOBINA DE IGNIÇÃO POR CYLINDER (COP)", "MÓDULO DE CONTROLE DE IGNIÇÃO", "SENSOR DE DETONAÇÃO (KNOCK SENSOR)", 
+        "TAMPA DO DISTRIBUIDOR", "ROTOR DO DISTRIBUIDOR", "KIT DE JUNTA DO TURBOCHARGER", "WASTEGATE SOLENOID", 
+        "INTERCOOLER DE ÁGUA (WATER-TO-AIR)", "BOMBA DE ÁGUA DO INTERCOOLER", "TANQUE DE ÁGUA DO INTERCOOLER", 
+        "ÓLEO DO TURBOCHARGER", "COOLER DE ÓLEO DO TURBO", "SENSOR DE PRESSÃO DO TURBO", "SENSOR DE TEMPERATURA DO AR DE ADMISSÃO (IAT)",
+        "SENSOR DE TEMPERATURA DO COMBUSTÍVEL", "SENSOR DE POSIÇÃO DO PEDAL DO ACELERADOR (APP)", "SENSOR DE POSIÇÃO DO PEDAL DE EMBREAGEM (CPP)",
+        "SENSOR DE POSIÇÃO DO PEDAL DE FREIO (BPP)", "VÁLVULA DE CONTROLE DE EMISSÕES DE EVAPORAÇÃO (PURGE VALVE)", 
+        "VÁLVULA DE CONTROLE DE VENTILAÇÃO POSITIVA DO CÁRTER (PCV VALVE)", "FILTRO DE RESPIRAÇÃO DO CÁRTER", 
+        "SEPARADOR DE ÓLEO DO TURBO (OIL CATCH CAN)", "KIT DE REPARO DO COMANDO DE VÁLVULAS", "GUIAS DE VÁLVULAS", 
+        "ASSENTOS DE VÁLVULAS", "MOLAS DE VÁLVULAS", "RETENTORES DE VÁLVULAS", "KIT DE JUNTA DO CÁRTER", 
+        "KIT DE JUNTA DA TAMPA DE VÁLVULAS", "KIT DE JUNTA DO COLETOR DE ADMISSÃO", "KIT DE JUNTA DO COLETOR DE ESCAPE", 
+        "KIT DE JUNTA DA BOMBA DE ÁGUA", "KIT DE JUNTA DO THERMOSTAT", "KIT DE JUNTA DO RADIADOR", 
+        "KIT DE JUNTA DO RESERVATÓRIO DE EXPANSÃO", "KIT DE JUNTA DO TANQUE DE COMBUSTÍVEL", "KIT DE JUNTA DA BOMBA DE COMBUSTÍVEL", 
+        "KIT DE JUNTA DO FILTRO DE COMBUSTÍVEL", "KIT DE JUNTA DO REGULADOR DE PRESSÃO DE COMBUSTÍVEL", 
+        "KIT DE JUNTA DO CORPO DE BORBOLETA", "KIT DE JUNTA DO SENSOR MAP", "KIT DE JUNTA DO SENSOR IAT", 
+        "KIT DE JUNTA DO SENSOR ECT", "KIT DE JUNTA DO SENSOR O2", "KIT DE JUNTA DO SENSOR DE PRESSÃO DO ÓLEO", 
+        "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO ÓLEO", "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO VIRABREQUIM", 
+        "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO COMANDO DE VÁLVULAS", "KIT DE JUNTA DO SENSOR DE DETONAÇÃO", 
+        "KIT DE JUNTA DO SENSOR DE PHASE", "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO PEDAL DO ACELERADOR", 
+        "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO PEDAL DE EMBREAGEM", "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO PEDAL DE FREIO", 
+        "KIT DE JUNTA DO SENSOR DE PRESSÃO DO TURBO", "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO AR DE ADMISSÃO", 
+        "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO COMBUSTÍVEL", "KIT DE JUNTA DO SENSOR DE NÍVEL DE COMBUSTÍVEL", 
+        "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO ACELERADOR", "KIT DE JUNTA DO SENSOR DE POSIÇÃO DA EMBREAGEM", 
+        "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO FREIO", "KIT DE JUNTA DO SENSOR DE PRESSÃO DO ÓLEO DO TURBO", 
+        "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO ÓLEO DO TURBO", "KIT DE JUNTA DO SENSOR DE PRESSÃO DO AR DO INTERCOOLER", 
+        "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO AR DO INTERCOOLER", "KIT DE JUNTA DO SENSOR DE VAZÃO DE AR DO INTERCOOLER", 
+        "KIT DE JUNTA DO SENSOR DE PRESSÃO DO COMBUSTÍVEL", "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO COMBUSTÍVEL", 
+        "KIT DE JUNTA DO SENSOR DE NÍVEL DO ÓLEO", "KIT DE JUNTA DO SENSOR DE PRESSÃO DO ÓLEO", 
+        "KIT DE JUNTA DO SENSOR DE TEMPERATURA DO ÓLEO", "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO VIRABREQUIM", 
+        "KIT DE JUNTA DO SENSOR DE POSIÇÃO DO COMANDO DE VÁLVULAS", "KIT DE JUNTA DO SENSOR DE DETONAÇÃO"
+      ],
+      "Transmissão": [
+        "CÂMBIO MANUAL", "CÂMBIO AUTOMÁTICO", "CÂMBIO CVT", "CAIXA DE CÂMBIO", "EIXO PRIMÁRIO", "EIXO SECUNDÁRIO", "ENGRENAGENS", "SINCRONIZADORES", "ALAVANCA DE CÂMBIO", "CABOS DE CÂMBIO", 
+        "SUPORTE DA ALAVANCA", "ROLAMENTOS DA CAIXA", "VEDAÇÕES DA CAIXA", "ÓLEO DA CAIXA DE CÂMBIO", "FILTRO DA CAIXA", "DIFERENCIAL", "PINHÃO", "COROA", "PLANETÁRIOS", 
+        "SATÉLITES", "SEMI-EIXOS", "JUNTA HOMOCINÉTICA (INTERNA)", "JUNTA HOMOCINÉTICA (EXTERNA)", "CAPA DA HOMOCINÉTICA", "GRAXA DA HOMOCINÉTICA", "EIXO CARDÃ (4X4)", "ROLAMENTO DE APOIO DO CARDÃ", 
+        "CAIXA DE TRANSFERÊNCIA (4X4)", "COMANDO DA TRAÇÃO 4X4", "SERVO DA TRAÇÃO 4X4", "CÂMBIO AUTOMATIZADO", "ATUADOR DE EMBREAGEM", "SENSOR DE POSIÇÃO DA ALAVANCA", "SENSOR DE ROTAÇÃO DA ENTRADA", 
+        "SENSOR DE ROTAÇÃO DA SAÍDA", "MODO DE CÂMBIO ESPORTIVO", "MODO DE CÂMBIO ECONÔMICO", "MODO DE CÂMBIO NEVE", "MODO DE CÂMBIO OFF-ROAD", "CÂMBIO DE DUPLA EMBREAGEM", "CONJUNTO DE EMBREAGEM MÚLTIPLA", 
+        "VÁLVULAS HIDRÁULICAS DO CÂMBIO AUTOMÁTICO", "CONVERSOR DE TORQUE", "TURBINA DO CONVERSOR", "ESTATOR DO CONVERSOR", "BLOQUEIO DO CONVERSOR", "TAMBOR DO FREIO DE ESTACIONAMENTO", 
+        "FILTRO DE ÓLEO DO CÂMBIO AUTOMÁTICO", "RADIADOR DO ÓLEO DO CÂMBIO", "MANGUEIRAS DO RADIADOR DE ÓLEO", "SENSOR DE TEMPERATURA DO ÓLEO DA TRANSMISSÃO", "MODO DE TROCA MANUAL", 
+        "INDICADOR DE MARCHA NO PAINEL", "SISTEMA DE ASSISTÊNCIA DE TROCA", "CÂMBIO SEQUENCIAL", "PEDAL DE EMBREAGEM", "MECANISMO DE ACIONAMENTO DA EMBREAGEM", "CILINDRO MESTRE DA EMBREAGEM", 
+        "CILINDRO ESCRAVO DA EMBREAGEM", "MANGUEIRA HIDRÁULICA DA EMBREAGEM", "FLUIDO DA EMBREAGEM", "SENSOR DE POSIÇÃO DO PEDAL DA EMBREAGEM", "SISTEMA DE PARTIDA EM RAMPA", "CÂMBIO COM RUÍDO", 
+        "DIFICULDADE DE ENGATAR MARCHAS", "MARCHA ESCORREGANDO", "BARULHO DE CÂMBIO", "VAZAMENTO DE ÓLEO DO CÂMBIO", "DIFERENCIAL TRAVADO", "HOMOCINÉTICA COM BARULHO", "CARDÃ COM FOLGA", 
+        "CAIXA DE TRANSFERÊNCIA COM RUÍDO", "ÓLEO DA CAIXA ESCURO", "FILTRO ENTUPIDO", "CONVERSOR COM SUPERAQUECIMENTO",
+
+        // ✅ PEÇAS ADICIONAIS - TRANSMISSÃO
+        "KIT DE REPARO DA EMBREAGEM", "DISCO DE EMBREAGEM", "PLATÔ DE EMBREAGEM", "COLLER DE EMBREAGEM", "ROLAMENTO DE EMBREAGEM",
+        "CILINDRO MESTRE DA EMBREAGEM", "CILINDRO ESCRAVO DA EMBREAGEM", "MANGUEIRA DA EMBREAGEM", "FLUIDO DA EMBREAGEM", "SENSOR DE POSIÇÃO DA EMBREAGEM",
+        "SENSOR DE DESGASTE DA EMBREAGEM", "KIT DE REPARO DO CÂMBIO", "ENGRENAGENS DO CÂMBIO", "SINCRONIZADORES DO CÂMBIO", "TRAVAS DO CÂMBIO",
+        "ALAVANCA DO CÂMBIO", "CABO DO CÂMBIO", "BUCHA DO CÂMBIO", "JUNTA DO CÂMBIO", "ÓLEO DO CÂMBIO", "FILTRO DO CÂMBIO", "SENSOR DE POSIÇÃO DO CÂMBIO",
+        "SENSOR DE VELOCIDADE DO CÂMBIO", "SENSOR DE TEMPERATURA DO CÂMBIO", "SENSOR DE PRESSÃO DO CÂMBIO", "SENSOR DE NÍVEL DO CÂMBIO", "SENSOR DE DESGASTE DO CÂMBIO",
+        "KIT DE REPARO DO DIFERENCIAL", "ENGRENAGENS DO DIFERENCIAL", "SINCRONIZADORES DO DIFERENCIAL", "TRAVAS DO DIFERENCIAL", "ALAVANCA DO DIFERENCIAL",
+        "CABO DO DIFERENCIAL", "BUCHA DO DIFERENCIAL", "JUNTA DO DIFERENCIAL", "ÓLEO DO DIFERENCIAL", "FILTRO DO DIFERENCIAL", "SENSOR DE POSIÇÃO DO DIFERENCIAL",
+        "SENSOR DE VELOCIDADE DO DIFERENCIAL", "SENSOR DE TEMPERATURA DO DIFERENCIAL", "SENSOR DE PRESSÃO DO DIFERENCIAL", "SENSOR DE NÍVEL DO DIFERENCIAL", "SENSOR DE DESGASTE DO DIFERENCIAL",
+        "KIT DE REPARO DA TRANSFERÊNCIA", "ENGRENAGENS DA TRANSFERÊNCIA", "SINCRONIZADORES DA TRANSFERÊNCIA", "TRAVAS DA TRANSFERÊNCIA", "ALAVANCA DA TRANSFERÊNCIA",
+        "CABO DA TRANSFERÊNCIA", "BUCHA DA TRANSFERÊNCIA", "JUNTA DA TRANSFERÊNCIA", "ÓLEO DA TRANSFERÊNCIA", "FILTRO DA TRANSFERÊNCIA", "SENSOR DE POSIÇÃO DA TRANSFERÊNCIA",
+        "SENSOR DE VELOCIDADE DA TRANSFERÊNCIA", "SENSOR DE TEMPERATURA DA TRANSFERÊNCIA", "SENSOR DE PRESSÃO DA TRANSFERÊNCIA", "SENSOR DE NÍVEL DA TRANSFERÊNCIA", "SENSOR DE DESGASTE DA TRANSFERÊNCIA",
+        "KIT DE REPARO DO CONVERSOR DE TORQUE", "TURBINA DO CONVERSOR DE TORQUE", "ESTATOR DO CONVERSOR DE TORQUE", "BOMBA DO CONVERSOR DE TORQUE", "JUNTA DO CONVERSOR DE TORQUE",
+        "ÓLEO DO CONVERSOR DE TORQUE", "FILTRO DO CONVERSOR DE TORQUE", "SENSOR DE POSIÇÃO DO CONVERSOR DE TORQUE", "SENSOR DE VELOCIDADE DO CONVERSOR DE TORQUE",
+        "SENSOR DE TEMPERATURA DO CONVERSOR DE TORQUE", "SENSOR DE PRESSÃO DO CONVERSOR DE TORQUE", "SENSOR DE NÍVEL DO CONVERSOR DE TORQUE", "SENSOR DE DESGASTE DO CONVERSOR DE TORQUE",
+        "KIT DE REPARO DO EMBREAGEM DO CONVERSOR DE TORQUE", "DISCO DO EMBREAGEM DO CONVERSOR DE TORQUE", "PLATÔ DO EMBREAGEM DO CONVERSOR DE TORQUE",
+        "COLLER DO EMBREAGEM DO CONVERSOR DE TORQUE", "ROLAMENTO DO EMBREAGEM DO CONVERSOR DE TORQUE", "CILINDRO MESTRE DO EMBREAGEM DO CONVERSOR DE TORQUE",
+        "CILINDRO ESCRAVO DO EMBREAGEM DO CONVERSOR DE TORQUE", "MANGUEIRA DO EMBREAGEM DO CONVERSOR DE TORQUE", "FLUIDO DO EMBREAGEM DO CONVERSOR DE TORQUE",
+        "SENSOR DE POSIÇÃO DO EMBREAGEM DO CONVERSOR DE TORQUE", "SENSOR DE DESGASTE DO EMBREAGEM DO CONVERSOR DE TORQUE", "KIT DE REPARO DO FREIO DE ESTACIONAMENTO",
+        "DISCO DO FREIO DE ESTACIONAMENTO", "PASTILHA DO FREIO DE ESTACIONAMENTO", "PINÇA DO FREIO DE ESTACIONAMENTO", "CILINDRO DO FREIO DE ESTACIONAMENTO",
+        "MANGUEIRA DO FREIO DE ESTACIONAMENTO", "FLUIDO DO FREIO DE ESTACIONAMENTO", "SENSOR DE POSIÇÃO DO FREIO DE ESTACIONAMENTO", "SENSOR DE DESGASTE DO FREIO DE ESTACIONAMENTO",
+        "KIT DE REPARO DO FREIO DE SERVIÇO", "DISCO DO FREIO DE SERVIÇO", "PASTILHA DO FREIO DE SERVIÇO", "PINÇA DO FREIO DE SERVIÇO", "CILINDRO DO FREIO DE SERVIÇO",
+        "MANGUEIRA DO FREIO DE SERVIÇO", "FLUIDO DO FREIO DE SERVIÇO", "SENSOR DE POSIÇÃO DO FREIO DE SERVIÇO"
+      ],
+      "Suspensão e Direção": [
+        "AMORTECEDOR DIANTEIRO ESQUERDO", "AMORTECEDOR DIANTEIRO DIREITO", "AMORTECEDOR TRASEIRO ESQUERDO", "AMORTECEDOR TRASEIRO DIREITO", "MOLA DIANTEIRA", "MOLA TRASEIRA", "BUCHA DE MOLA", 
+        "BUCHA DE AMORTECEDOR", "COIFA DO AMORTECEDOR", "SUPORTE DO AMORTECEDOR", "BRAÇO DE SUSPENSÃO SUPERIOR", "BRAÇO DE SUSPENSÃO INFERIOR", "BUCHA DO BRAÇO", "PIVÔ DA SUSPENSÃO", "ROLAMENTO DO PIVÔ", 
+        "BARRA ESTABILIZADORA DIANTEIRA", "BARRA ESTABILIZADORA TRASEIRA", "BUCHA DA BARRA ESTABILIZADORA", "TERMINAL DA BARRA ESTABILIZADORA", "TRIÂNGULO DE SUSPENSÃO", "AXIAL DA SUSPENSÃO", 
+        "BUCHA AXIAL", "TERMINAÇÃO DA DIREÇÃO (BUCHINHA)", "TERMINAL DE DIREÇÃO", "CAIXA DE DIREÇÃO", "PINHÃO DA DIREÇÃO", "HASTE DE DIREÇÃO", "COLUNA DE DIREÇÃO", "JUNTA UNIVERSAL DA COLUNA", 
+        "SENSOR DE TORQUE DA DIREÇÃO (ELÉTRICA)", "MOTOR DE DIREÇÃO ELÉTRICA", "MÓDULO DE DIREÇÃO ELÉTRICA", "BOMBA HIDRÁULICA DE DIREÇÃO", "MANGUEIRA DE ALTA PRESSÃO", "MANGUEIRA DE RETORNO", 
+        "RESERVATÓRIO DE ÓLEO DE DIREÇÃO", "FILTRO DE ÓLEO DE DIREÇÃO", "VÁLVULA DE CONTROLE DE DIREÇÃO", "SENSOR DE ÂNGULO DE DIREÇÃO", "ASSISTÊNCIA DE DIREÇÃO VARIÁVEL", "DIREÇÃO HIDRÁULICA", 
+        "DIREÇÃO ELÉTRICA", "DIREÇÃO ELETRO-HIDRÁULICA", "REGULAGEM DE CONVERGÊNCIA", "REGULAGEM DE CÁSTER", "REGULAGEM DE CAMBER", "ALINHAMENTO TOTAL", "BALANCEAMENTO DE RODAS", "PNEU DIANTEIRO ESQUERDO", 
+        "PNEU DIANTEIRO DIREITO", "PNEU TRASEIRO ESQUERDO", "PNEU TRASEIRO DIREITO", "ARO DIANTEIRO ESQUERDO", "ARO DIANTEIRO DIREITO", "ARO TRASEIRO ESQUERDO", "ARO TRASEIRO DIREITO", 
+        "VÁLVULA DE PNEU", "CAPA DE VÁLVULA", "PROTETOR DE VÁLVULA", "SISTEMA TPMS", "SENSOR TPMS DIANTEIRO ESQUERDO", "SENSOR TPMS DIANTEIRO DIREITO", "SENSOR TPMS TRASEIRO ESQUERDO", 
+        "SENSOR TPMS TRASEIRO DIREITO", "SISTEMA DE CONTROLE DE ESTABILIDADE (ESP)", "SENSOR DE ACELERAÇÃO LATERAL", "SENSOR DE ROTAÇÃO DAS RODAS", "MÓDULO ESP", "CALIBRAÇÃO DOS SENSORES", 
+        "AMORTECEDOR COM VAZAMENTO", "MOLA QUEBRADA", "BARRA ESTABILIZADORA SOLTA", "TERMINAL DE DIREÇÃO COM FOLGA", "CAIXA DE DIREÇÃO COM JOGO", "PNEU COM DESGASTE IRREGULAR", "PNEU CARECA", 
+        "PNEU COM CORTE", "ARO AMASSADO", "VAZAMENTO DE ÓLEO DE DIREÇÃO", "DIREÇÃO PESADA", "BARULHO NA SUSPENSÃO", "DIREÇÃO PUXANDO PARA UM LADO", "VIBRAÇÃO NO VOLANTE", "DESGASTE PREMATURO DE PNEUS",
+
+        // ✅ PEÇAS ADICIONAIS - SUSPENSÃO
+        "KIT DE REPARO DA SUSPENSÃO", "AMORTECEDOR DIANTEIRO", "AMORTECEDOR TRASEIRO", "MOLA DIANTEIRA", "MOLA TRASEIRA", "BUCHA DIANTEIRA", "BUCHA TRASEIRA",
+        "PIVÔ DIANTEIRO", "PIVÔ TRASEIRO", "BARRA ESTABILIZADORA DIANTEIRA", "BARRA ESTABILIZADORA TRASEIRA", "BUCHA DA BARRA ESTABILIZADORA", "TERMINAL DA BARRA ESTABILIZADORA",
+        "TRIÂNGULO DE SUSPENSÃO", "AXIAL DA SUSPENSÃO", "BUCHA AXIAL", "TERMINAÇÃO DA DIREÇÃO", "TERMINAL DE DIREÇÃO", "CAIXA DE DIREÇÃO", "PINHÃO DE DIREÇÃO",
+        "HASTE DE DIREÇÃO", "COLUNA DE DIREÇÃO", "JUNTA UNIVERSAL DA COLUNA", "SENSOR DE TORQUE DA DIREÇÃO", "MOTOR DE DIREÇÃO", "MÓDULO DE DIREÇÃO",
+        "BOMBA HIDRÁULICA DE DIREÇÃO", "MANGUEIRA DE ALTA PRESSÃO", "MANGUEIRA DE RETORNO", "RESERVATÓRIO DE ÓLEO DE DIREÇÃO", "FILTRO DE ÓLEO DE DIREÇÃO",
+        "VÁLVULA DE CONTROLE DE DIREÇÃO", "SENSOR DE ÂNGULO DE DIREÇÃO", "ASSISTÊNCIA DE DIREÇÃO VARIÁVEL", "DIREÇÃO HIDRÁULICA", "DIREÇÃO ELÉTRICA",
+        "DIREÇÃO ELETRO-HIDRÁULICA", "REGULAGEM DE CONVERGÊNCIA", "REGULAGEM DE CÁSTER", "REGULAGEM DE CAMBER", "ALINHAMENTO TOTAL", "BALANCEAMENTO DE RODAS",
+        "PNEU DIANTEIRO ESQUERDO", "PNEU DIANTEIRO DIREITO", "PNEU TRASEIRO ESQUERDO", "PNEU TRASEIRO DIREITO", "ARO DIANTEIRO ESQUERDO", "ARO DIANTEIRO DIREITO",
+        "ARO TRASEIRO ESQUERDO", "ARO TRASEIRO DIREITO", "VÁLVULA DE PNEU", "CAPA DE VÁLVULA", "PROTETOR DE VÁLVULA", "SISTEMA TPMS", "SENSOR TPMS DIANTEIRO ESQUERDO",
+        "SENSOR TPMS DIANTEIRO DIREITO", "SENSOR TPMS TRASEIRO ESQUERDO", "SENSOR TPMS TRASEIRO DIREITO", "SISTEMA DE CONTROLE DE ESTABILIDADE (ESP)",
+        "SENSOR DE ACELERAÇÃO LATERAL", "SENSOR DE ROTAÇÃO DAS RODAS", "MÓDULO ESP", "CALIBRAÇÃO DOS SENSORES", "AMORTECEDOR COM VAZAMENTO", "MOLA QUEBRADA",
+        "BARRA ESTABILIZADORA SOLTA", "TERMINAL DE DIREÇÃO COM FOLGA", "CAIXA DE DIREÇÃO COM JOGO", "PNEU COM DESGASTE IRREGULAR", "PNEU CARECA", "PNEU COM CORTE",
+        "ARO AMASSADO", "VAZAMENTO DE ÓLEO DE DIREÇÃO", "DIREÇÃO PESADA", "BARULHO NA SUSPENSÃO", "DIREÇÃO PUXANDO PARA UM LADO", "VIBRAÇÃO NO VOLANTE", "DESGASTE PREMATURO DE PNEUS",
+        "KIT DE REPARO DO AMORTECEDOR", "KIT DE REPARO DA MOLA", "KIT DE REPARO DA BUCHA", "KIT DE REPARO DO PIVÔ", "KIT DE REPARO DA BARRA ESTABILIZADORA",
+        "KIT DE REPARO DO TERMINAL DA BARRA ESTABILIZADORA", "KIT DE REPARO DO TRIÂNGULO DE SUSPENSÃO", "KIT DE REPARO DO AXIAL DA SUSPENSÃO", "KIT DE REPARO DA BUCHA AXIAL",
+        "KIT DE REPARO DA TERMINAÇÃO DA DIREÇÃO", "KIT DE REPARO DO TERMINAL DE DIREÇÃO", "KIT DE REPARO DA CAIXA DE DIREÇÃO", "KIT DE REPARO DO PINHÃO DE DIREÇÃO",
+        "KIT DE REPARO DA HASTE DE DIREÇÃO", "KIT DE REPARO DA COLUNA DE DIREÇÃO", "KIT DE REPARO DA JUNTA UNIVERSAL DA COLUNA", "KIT DE REPARO DO SENSOR DE TORQUE DA DIREÇÃO",
+        "KIT DE REPARO DO MOTOR DE DIREÇÃO", "KIT DE REPARO DO MÓDULO DE DIREÇÃO", "KIT DE REPARO DA BOMBA HIDRÁULICA DE DIREÇÃO", "KIT DE REPARO DA MANGUEIRA DE ALTA PRESSÃO",
+        "KIT DE REPARO DA MANGUEIRA DE RETORNO"
+      ],
+      "Freios": [
+        "DISCO DE FREIO DIANTEIRO ESQUERDO", "DISCO DE FREIO DIANTEIRO DIREITO", "DISCO DE FREIO TRASEIRO ESQUERDO", "DISCO DE FREIO TRASEIRO DIREITO", "PASTILHA DE FREIO DIANTEIRA", 
+        "PASTILHA DE FREIO TRASEIRA", "PINÇA DE FREIO DIANTEIRA", "PINÇA DE FREIO TRASEIRA", "ÊMBOLO DA PINÇA", "MANGUEIRA FLEXÍVEL DE FREIO", "TUBO RÍGIDO DE FREIO", "CILINDRO MESTRE DE FREIO", 
+        "RESERVATÓRIO DE FLUIDO DE FREIO", "VÁLVULA DE DISTRIBUIÇÃO DE FREIO", "SENSOR DE DESGASTE DE PASTILHA", "SENSOR DE ABS", "MÓDULO ABS", "BOMBAS ABS", "ANEL ABS", 
+        "CABO DE FREIO DE ESTACIONAMENTO", "ALAVANCA DE FREIO DE ESTACIONAMENTO", "REGULAGEM AUTOMÁTICA DO FREIO DE ESTACIONAMENTO", "TAMBOR DE FREIO", "LONA DE FREIO", 
+        "CILINDRO DE RODA", "REGULADOR DE PRESSÃO TRASEIRO", "FLUIDO DE FREIO", "BLEED DE FREIO", "VAZAMENTO DE FLUIDO", "PEDAL DE FREIO MOLE", "PEDAL DE FREIO DURO", "ALARME DE FREIO", 
+        "LUZ DE ABS NO PAINEL", "LUZ DE FREIO DE ESTACIONAMENTO", "SISTEMA DE FRENAGEM AUTOMÁTICA DE EMERGÊNCIA", "SENSOR DE FRENAGEM", "CÂMERA DE FRENAGEM", "CONTROLE DE DESCIDA", 
+        "ASSISTÊNCIA DE FRENAGEM", "DISTRIBUIÇÃO ELETRÔNICA DE FRENAGEM", "DISCO EMPENADO", "PASTILHA COM DESGASTE", "PINÇA TRAVADA", "MANGUEIRA COM VAZAMENTO", "TUBO CORROÍDO", 
+        "CILINDRO MESTRE COM VAZAMENTO", "SENSOR ABS DEFEITUOSO", "ANEL ABS DANIFICADO", "FREIO DE ESTACIONAMENTO NÃO SEGURA", "FRENAGEM DESIGUAL", "BARULHO AO FREAR", "PEDAL VIBRANDO", 
+        "FRENAGEM COM DISTÂNCIA LONGA", "FLUIDO ESCURO", "NÍVEL BAIXO DE FLUIDO",
+
+        // ✅ PEÇAS ADICIONAIS - FREIOS
+        "KIT DE REPARO DO FREIO", "DISCO DE FREIO DIANTEIRO ESQUERDO", "DISCO DE FREIO DIANTEIRO DIREITO", "DISCO DE FREIO TRASEIRO ESQUERDO", "DISCO DE FREIO TRASEIRO DIREITO",
+        "PASTILHA DE FREIO DIANTEIRA", "PASTILHA DE FREIO TRASEIRA", "PINÇA DE FREIO DIANTEIRA", "PINÇA DE FREIO TRASEIRA", "ÊMBOLO DA PINÇA", "MANGUEIRA FLEXÍVEL DE FREIO",
+        "TUBO RÍGIDO DE FREIO", "CILINDRO MESTRE DE FREIO", "RESERVATÓRIO DE FLUIDO DE FREIO", "VÁLVULA DE DISTRIBUIÇÃO DE FREIO", "SENSOR DE DESGASTE DE PASTILHA", "SENSOR DE ABS",
+        "MÓDULO ABS", "BOMBAS ABS", "ANEL ABS", "CABO DE FREIO DE ESTACIONAMENTO", "ALAVANCA DE FREIO DE ESTACIONAMENTO", "REGULAGEM AUTOMÁTICA DO FREIO DE ESTACIONAMENTO",
+        "TAMBOR DE FREIO", "LONA DE FREIO", "CILINDRO DE RODA", "REGULADOR DE PRESSÃO TRASEIRO", "FLUIDO DE FREIO", "BLEED DE FREIO", "VAZAMENTO DE FLUIDO", "PEDAL DE FREIO MOLE",
+        "PEDAL DE FREIO DURO", "ALARME DE FREIO", "LUZ DE ABS NO PAINEL", "LUZ DE FREIO DE ESTACIONAMENTO", "SISTEMA DE FRENAGEM AUTOMÁTICA DE EMERGÊNCIA", "SENSOR DE FRENAGEM",
+        "CÂMERA DE FRENAGEM", "CONTROLE DE DESCIDA", "ASSISTÊNCIA DE FRENAGEM", "DISTRIBUIÇÃO ELETRÔNICA DE FRENAGEM", "DISCO EMPENADO", "PASTILHA COM DESGASTE", "PINÇA TRAVADA",
+        "MANGUEIRA COM VAZAMENTO", "TUBO CORROÍDO", "CILINDRO MESTRE COM VAZAMENTO", "SENSOR ABS DEFEITUOSO", "ANEL ABS DANIFICADO", "FREIO DE ESTACIONAMENTO NÃO SEGURA",
+        "FRENAGEM DESIGUAL", "BARULHO AO FREAR", "PEDAL VIBRANDO", "FRENAGEM COM DISTÂNCIA LONGA", "FLUIDO ESCURO", "NÍVEL BAIXO DE FLUIDO"
+      ],
+      "Elétrica e Eletrônica": [
+        "BATERIA 12V", "ALTERNADOR", "MOTOR DE PARTIDA", "FUSÍVEL PRINCIPAL", "CAIXA DE FUSÍVEIS", "RELÉ DO FAROL", "RELÉ DO MOTOR DE PARTIDA", "RELÉ DO VENTILADOR", "RELÉ DO AC", 
+        "INTERRUPTOR DA LUZ", "INTERRUPTOR DO FAROL ALTO", "INTERRUPTOR DO PISCA", "INTERRUPTOR DO LIMPADOR", "INTERRUPTOR DO VIDRO ELÉTRICO", "INTERRUPTOR DO TRAVAMENTO", "MÓDULO DE CONFORTO", 
+        "CENTRAL MULTIMÍDIA", "TELA DE MULTIMÍDIA", "GPS", "BLUETOOTH", "USB", "ENTRADA AUXILIAR", "CÂMERA DE RÉ", "SENSORES DE ESTACIONAMENTO", "SENSOR DE CHUVA", "SENSOR DE LUZ", 
+        "COMPUTADOR DE BORDO", "CRONÔMETRO", "ODÔMETRO", "TACÔMETRO", "VELOCÍMETRO", "INDICADOR DE COMBUSTÍVEL", "INDICADOR DE TEMPERATURA", "LUZ DE ÓLEO", "LUZ DE BATERIA", "LUZ DE ABS", 
+        "LUZ DE AIRBAG", "LUZ DE CHECK ENGINE", "LUZ DE TRAÇÃO", "LUZ DE ESP", "LUZ DE FAROL ALTO", "LUZ DE SETA", "LUZ DE FREIO", "LUZ DE RÉ", "LUZ DE PLACA", "LUZ INTERNA", 
+        "FAROL DIANTEIRO ESQUERDO", "FAROL DIANTEIRO DIREITO", "LANTERNA TRASEIRA ESQUERDA", "LANTERNA TRASEIRA DIREITA", "PISCA DIANTEIRO", "PISCA TRASEIRO", "LUZ DE FREIO ADICIONAL", 
+        "LUX DE NEBLINA DIANTEIRA", "LUX DE NEBLINA TRASEIRA", "LUX DE PLACA", "LÂMPADA DO PAINEL", "LÂMPADA DO RETROVISOR", "LÂMPADA DO PORTA-LUVAS", "LÂMPADA DO PORTA-MALAS", 
+        "MOTOR DO LIMPADOR", "LÂMINA DO LIMPADOR DIANTEIRO", "LÂMINA DO LIMPADOR TRASEIRO", "RESERVATÓRIO DE ÁGUA DO LIMPADOR", "BOMBA DO LIMPADOR", "MANGUEIRA DO LIMPADOR", 
+        "MOTOR DO VIDRO ELÉTRICO DIANTEIRO ESQUERDO", "MOTOR DO VIDRO ELÉTRICO DIANTEIRO DIREITO", "MOTOR DO VIDRO ELÉTRICO TRASEIRO ESQUERDO", "MOTOR DO VIDRO ELÉTRICO TRASEIRO DIREITO", 
+        "MOTOR DO TRAVAMENTO CENTRAL", "SENSOR DE ABERTURA DE PORTA", "ALARME", "CHAVE COM BATERIA FRACA", "IGNIÇÃO POR BOTÃO", "SENSOR DE PRESENÇA", "CÂMERA FRONTAL", "CÂMERA LATERAL", 
+        "SISTEMA DE RECONHECIMENTO DE PLACA", "SISTEMA DE ESTACIONAMENTO AUTOMÁTICO", "CONTROLE DE CRUZEIRO", "CONTROLE DE CRUZEIRO ADAPTATIVO", "SENSOR DE PONTO CEGO", "ALERTA DE COLISÃO", 
+        "AIRBAG DO MOTORISTA", "AIRBAG DO PASSAGEIRO", "AIRBAGS LATERAIS", "AIRBAGS DE CORTINA", "SENSOR DE COLISÃO", "MÓDULO DE AIRBAG", "CINTO DE SEGURANÇA DIANTEIRO ESQUERDO", 
+        "CINTO DE SEGURANÇA DIANTEIRO DIREITO", "CINTO TRASEIRO ESQUERDO", "CINTO CENTRAL TRASEIRO", "CINTO TRASEIRO DIREITO", "PRETENSOR DE CINTO", "FIAÇÃO PRINCIPAL", "CONECTOR DE BATERIA", 
+        "TERMINAL DE BATERIA", "ATERRAMENTO DO MOTOR", "ATERRAMENTO DA CARROCERIA", "FIAÇÃO DO CHICOTE", "CONECTORES SOLTOS", "CURTO-CIRCUITO", "BATERIA DESCARREGADA", "ALTERNADOR NÃO CARREGA", 
+        "PARTIDA NÃO FUNCIONA", "FAROL NÃO LIGA", "LIMPADOR NÃO FUNCIONA", "VIDRO NÃO SOBE", "TRAVAMENTO NÃO RESPONDE", "MULTIMÍDIA TRAVANDO", "SENSOR DE RÉ COM DEFEITO", "AIRBAG DESATIVADO", 
+        "CINTO COM DEFEITO", "LUZ DE PAINEL PERMANECE ACESA", "ERRO NO OBD2", "CONECTOR OBD2 SOLTO"
+      ],
+      "Carroceria e Interior": [
+        "PARACHOQUES DIANTEIRO", "PARACHOQUES TRASEIRO", "CAPÔ", "PORTA DIANTEIRA ESQUERDA", "PORTA DIANTEIRA DIREITA", "PORTA TRASEIRA ESQUERDA", "PORTA TRASEIRA DIREITA", "TETO SOLAR", 
+        "VIDRO DIANTEIRO", "VIDRO TRASEIRO", "VIDRO DA PORTA DIANTEIRA ESQUERDA", "VIDRO DA PORTA DIANTEIRA DIREITA", "VIDRO DA PORTA TRASEIRA ESQUERDA", "VIDRO DA PORTA TRASEIRA DIREITA", 
+        "ESPELHO RETROVISOR ESQUERDO", "ESPELHO RETROVISOR DIREITO", "ESPELHO INTERNO", "MAÇANETA DIANTEIRA ESQUERDA", "MAÇANETA DIANTEIRA DIREITA", "MAÇANETA TRASEIRA ESQUERDA", 
+        "MAÇANETA TRASEIRA DIREITA", "TRINCO DA PORTA DIANTEIRA ESQUERDA", "TRINCO DA PORTA DIANTEIRA DIREITA", "TRINCO DA PORTA TRASEIRA ESQUERDA", "TRINCO DA PORTA TRASEIRA DIREITA", 
+        "FECHADURA DA PORTA", "TRAVA ELÉTRICA DA PORTA", "VIDRO ELÉTRICO", "ALAVANCA DE ABERTURA DO CAPÔ", "ALAVANCA DE ABERTURA DO PORTA-MALAS", "PORTA-MALAS", "TAMPA DO TANQUE DE COMBUSTÍVEL", 
+        "RODA DE ESTEPE", "MACACO", "CHAVE DE RODA", "KIT DE PRIMEIROS SOCORROS", "TRIÂNGULO DE SINALIZAÇÃO", "EXTINTOR DE INCÊNDIO", "BANCO DO MOTORISTA", "BANCO DO PASSAGEIRO", 
+        "BANCO TRASEIRO", "ENCOSTO DE CABEÇA DIANTEIRO ESQUERDO", "ENCOSTO DE CABEÇA DIANTEIRO DIREITO", "ENCOSTO DE CABEÇA TRASEIRO", "AJUSTE DE ALTURA DO BANCO", "AJUSTE DE PROFUNDIDADE", 
+        "AQUECIMENTO DO BANCO", "VOLANTE", "REVESTIMENTO DO VOLANTE", "AIRBAG DO VOLANTE", "ALAVANCA DE CÂMBIO", "ALAVANCA DE FREIO DE ESTACIONAMENTO", "PEDAL DE EMBREAGEM", "PEDAL DE FREIO", 
+        "PEDAL DE ACELERAÇÃO", "TAPETE DIANTEIRO", "TAPETE TRASEIRO", "FORRAÇÃO DO TETO", "FORRAÇÃO DAS PORTAS", "FORRAÇÃO DO PORTA-MALAS", "INSULFLAM", "PARA-SOL DIANTEIRO ESQUERDO", 
+        "PARA-SOL DIANTEIRO DIREITO", "ESPELHO DO PARA-SOL", "CINTO DE SEGURANÇA", "PORTA-COPOS", "PORTA-OBJETOS", "ACENDEDOR DE CIGARRO", "TOMADA 12V", "USB NO CONSOLE", "BLUETOOTH", 
+        "RÁDIO", "ALTO-FALANTES DIANTEIROS", "ALTO-FALANTES TRASEIROS", "SUBWOOFER", "ANTENA DE RÁDIO", "ANTENA DE GPS", "CONTROLE REMOTO DA CHAVE", "CHAVE RESERVA", "COBERTURA DO PORTA-MALAS", 
+        "RODÍZIO DA RODA DE ESTEPE", "GANCHO DE REBOQUE", "SUPORTE DO ESTEPE", "ESPELHO COM SETA", "VIDRO RACHADO", "VIDRO TRINCADO", "CAPÔ AMASSADO", "PORTA AMASSADA", "PARACHOQUES RISCADO", 
+        "TETO SOLAR EMPERRADO", "VIDRO NÃO SOBE", "ESPELHO NÃO AJUSTA", "MAÇANETA QUEBRADA", "TRINCO COM DEFEITO", "FECHADURA TRAVADA", "TRAVA NÃO FUNCIONA", "TAMPA DO TANQUE SOLTA", 
+        "ESTEPE VAZIO", "MACACO COM DEFEITO", "CHAVE DE RODA ENFERRUJADA", "KIT INCOMPLETO", "BANCO RASGADO", "VOLANTE COM RACHADURA", "PEDAL DESGASTADO", "TAPETE SUJO", "FORRAÇÃO MOFADA", 
+        "PARA-SOL SOLTO", "CINTO TRAVADO", "PORTA-COPOS QUEBRADO", "TOMADA NÃO FUNCIONA", "RÁDIO SEM SOM", "ALTO-FALANTE ESTOURADO", "CHAVE COM DEFEITO", "CONTROLE REMOTO SEM BATERIA",
+        "PALHETA DO LIMPADOR DIANTEIRO ESQUERDA", "PALHETA DO LIMPADOR DIANTEIRO DIREITA", "PALHETA DO LIMPADOR TRASEIRO",
+        "FIXAÇÃO DA PALHETA DIANTEIRA ESQUERDA", "FIXAÇÃO DA PALHETA DIANTEIRA DIREITA", "FIXAÇÃO DA PALHETA TRASEIRA",
+        "DESGASTE DA PALHETA DIANTEIRA", "DESGASTE DA PALHETA TRASEIRA", "PALHETA COM RASGOS", "PALHETA COM FOLGA",
+        "FUNCIONAMENTO DO LIMPADOR DIANTEIRO", "FUNCIONAMENTO DO LIMPADOR TRASEIRO", "MOTOR DO LIMPADOR DIANTEIRO", "MOTOR DO LIMPADOR TRASEIRO",
+        "AJUSTE DA INCLINAÇÃO DA PALHETA", "PALHETA NÃO APOIA NO VIDRO", "BARULHO NAS PALHETAS", "PULSAÇÃO IRREGULAR DOS LIMPADORES",
+        "RESERVATÓRIO DE ÁGUA DO LIMPADOR", "BOMBA DO LIMPADOR", "MANGUEIRA DO LIMPADOR", "BORRIFADOR DIANTEIRO ESQUERDO", "BORRIFADOR DIANTEIRO DIREITO", "BORRIFADOR TRASEIRO",
+        "GRADE DIANTEIRA", "PARA-LAMAS / PARALAMAS", "SAIA LATERAL", "MOLDING (CAPA) DE PORTA", "ANTENA", "PAINEL DE INSTRUMENTOS (CLUSTER)",
+        "CONSOLE CENTRAL", "DESCANSO DE BRAÇO", "CARPETE", "REBITE DE PARA-CHOQUE", "CLIPS DE FIXAÇÃO DE FORRAÇÃO",
+        "CALHAS DE CHUVA", "PROTETOR DE CAÇAMBA", "TAMPA DE CONSOLE", "FECHADURA DE PORTA COM CHAVE MECÂNICA",
+        "MOLAS DE RETROVISOR", "CHAVE DE PORTA-LATAS", "ETIQUETA DE PRESSÃO DOS PNEUS", "MANUAL DO PROPRIETÁRIO",
+        "CHAVE DE RODA CROMADA", "TAPETE DE MOTOR", "PROTETOR DE CÁRTER"
+      ],
+      "Ar-Condicionado e Ventilação": [
+        "COMPRESSOR DE AR-CONDICIONADO", "CONDENSADOR", "EVAPORADOR", "SECADOR DE AR-CONDICIONADO", "VÁLVULA DE EXPANSÃO", "SENSOR DE PRESSÃO DO AR-CONDICIONADO", "TERMOSTATO DO AR-CONDICIONADO", 
+        "VENTILADOR INTERNO", "RESISTÊNCIA DO VENTILADOR", "MOTOR DO COMPRESSOR", "CORREIA DO COMPRESSOR", "POLIA DO COMPRESSOR", "EMBREAGEM DO COMPRESSOR", "MANGUEIRAS DE ALTA PRESSÃO", 
+        "MANGUEIRAS DE BAIXA PRESSÃO", "GÁS REFRIGERANTE R134A", "GÁS REFRIGERANTE R1234YF", "NÍVEL DE ÓLEO DO COMPRESSOR", "FILTRO DE AR-CONDICIONADO", "DRENO DO EVAPORADOR", 
+        "SENSOR DE TEMPERATURA DO AR INTERNO", "SENSOR DE TEMPERATURA DO AR EXTERNO", "ATUADOR DE AR QUENTE", "ATUADOR DE AR FRIO", "ATUADOR DE RECIRCULAÇÃO", "PAINEL DE CONTROLE DO AR-CONDICIONADO", 
+        "DISPLAY DO AR-CONDICIONADO", "INTERRUPTOR DO AR-CONDICIONADO", "LUZ DO AR-CONDICIONADO", "MODO AUTOMÁTICO", "MODO ECONÔMICO", "MODO DESUMIDIFICADOR", "MODO AQUECIMENTO", 
+        "MODO REFRIGERAÇÃO", "AR-CONDICIONADO NÃO ESFRIA", "AR-CONDICIONADO COM MAU CHEIRO", "VAZAMENTO DE GÁS", "COMPRESSOR NÃO LIGA", "BARULHO NO COMPRESSOR", "CONDENSADOR ENTUPIDO", 
+        "EVAPORADOR COM GELO", "FILTRO DE AR-CONDICIONADO SUJO", "DRENO ENTUPIDO", "VENTILADOR NÃO LIGA", "RESISTÊNCIA QUEIMADA", "ATUADOR TRAVADO", "PAINEL COM ERRO", "TEMPERATURA IRREGULAR", 
+        "AR COM UMIDADE", "GÁS ABAIXO DO NÍVEL", "ÓLEO COM IMPUREZAS"
+      ],
+      "Sistema de Escape": [
+        "ABAFADOR DE RUÍDO (INTERMEDIÁRIO)", "SENSOR DE NOX (MOTORES DIESEL)", "FILTRO DE PARTÍCULAS (DPF/FAP)", "SILENCIOSO DIANTEIRO", "SILENCIOSO TRASEIRO", "TUBO DE ESCAPE", "FLANGE DO COLETOR"
+      ],
+      "Sistema de Arrefecimento": [
+        "VENTOINHA DO RADIADOR COM EMBREAGEM VISCOSA", "TAMPA DO RESERVATÓRIO DE EXPANSÃO (COM VÁLVULA DE PRESSÃO)", "SONDA DE TEMPERATURA DO ARREFECIMENTO",
+        "RADIADOR", "TERMOSTATO", "BOMBA D'ÁGUA", "MANGUEIRAS DO SISTEMA DE ARREFECIMENTO", "RESERVATÓRIO DE EXPANSÃO"
+      ],
+      "Sistema de Combustível": [
+        "TAMPA DO TANQUE DE COMBUSTÍVEL COM CHAVE", "SENSOR DE VAZAMENTO DO TANQUE (EVAP)", "VÁLVULA DE PRESSURIZAÇÃO DO TANQUE",
+        "BOMBA DE COMBUSTÍVEL", "FILTRO DE COMBUSTÍVEL", "LINHA DE COMBUSTÍVEL", "TANQUE DE COMBUSTÍVEL", "BOIA DO TANQUE"
+      ]
+    };
+
+    const icones = {
+      "Motor": "engine",
+      "Transmissão": "cogs",
+      "Suspensão e Direção": "steering-wheel",
+      "Freios": "brake",
+      "Elétrica e Eletrônica": "bolt",
+      "Carroceria e Interior": "car-side",
+      "Ar-Condicionado e Ventilação": "snowflake",
+      "Sistema de Escape": "fire",
+      "Sistema de Arrefecimento": "temperature-low",
+      "Sistema de Combustível": "gas-pump"
+    };
+
+    const navSections = document.getElementById("nav-sections");
+    Object.keys(pecasPorSecao).forEach(secao => {
+      const btn = document.createElement("button");
+      btn.innerHTML = `<i class="fas fa-${icones[secao] || 'tools'}"></i> ${secao.toUpperCase()}`;
+      btn.onclick = () => document.getElementById(`section-${secao.toLowerCase().replace(/\s+/g, '-')}`).scrollIntoView({ behavior: 'smooth' });
+      navSections.appendChild(btn);
+    });
+
+    const checklistDiv = document.getElementById("checklist");
+    let contadorTotal = 0;
+
+    for (const [secao, pecas] of Object.entries(pecasPorSecao)) {
+      const section = document.createElement("div");
+      section.className = "section";
+      section.id = `section-${secao.toLowerCase().replace(/\s+/g, '-')}`;
+      section.dataset.secao = secao.toLowerCase();
+
+      const h3 = document.createElement("h3");
+      h3.innerHTML = `<i class="fas fa-${icones[secao] || 'tools'}"></i> ${secao.toUpperCase()}`;
+      section.appendChild(h3);
+
+      pecas.forEach(peca => {
+        const item = document.createElement("div");
+        item.className = "item";
+        item.dataset.peca = peca.toLowerCase();
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `peca-${contadorTotal}`;
+        const label = document.createElement("label");
+        label.htmlFor = `peca-${contadorTotal}`;
+        label.textContent = peca.toUpperCase();
+        label.style.fontWeight = "bold";
+        item.appendChild(checkbox);
+        item.appendChild(label);
+        section.appendChild(item);
+        contadorTotal++;
+      });
+
+      checklistDiv.appendChild(section);
+    }
+
+    function atualizarResumo() {
+      const total = contadorTotal;
+      const marcados = document.querySelectorAll("input[type='checkbox']:checked").length;
+      const percent = (marcados / total) * 100;
+
+      document.getElementById("summary").textContent = `✅ ${marcados} DE ${total} PEÇAS VERIFICADAS.`;
+      document.getElementById("progressBar").style.width = `${percent}%`;
+    }
+
+    document.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+      checkbox.addEventListener("change", atualizarResumo);
+    });
+
+    function pesquisarPecas() {
+      const termo = document.getElementById("searchInput").value.toLowerCase();
+      let encontrou = false;
+
+      document.querySelectorAll(".section").forEach(section => {
+        let sectionMatch = false;
+        section.querySelectorAll(".item").forEach(item => {
+          const pecaNome = item.dataset.peca;
+          if (pecaNome.includes(termo)) {
+            item.style.display = "flex";
+            sectionMatch = true;
+            encontrou = true;
+          } else {
+            item.style.display = "none";
+          }
+        });
+        section.style.display = sectionMatch ? "block" : "none";
+      });
+
+      const noMatch = document.querySelector(".no-match");
+      if (noMatch) noMatch.remove();
+
+      if (!encontrou && termo.trim() !== "") {
+        const msg = document.createElement("div");
+        msg.className = "no-match";
+        msg.innerHTML = `<i class="fas fa-search"></i> NENHUMA PEÇA ENCONTRADA COM "<strong>${termo.toUpperCase()}</strong>".`;
+        checklistDiv.parentNode.insertBefore(msg, checklistDiv.nextSibling);
+      }
+    }
+
+    function enviarWhatsApp() {
+      const mecanico = (document.getElementById("mecanico").value || "NÃO INFORMADO").toUpperCase();
+      const placa = (document.getElementById("placa").value || "NÃO INFORMADA").toUpperCase();
+      const modelo = (document.getElementById("modelo").value || "NÃO INFORMADO").toUpperCase();
+      const km = (document.getElementById("km").value || "NÃO INFORMADO").toUpperCase();
+      const data = document.getElementById("data").value || "NÃO INFORMADA";
+      const cliente = (document.getElementById("cliente").value || "NÃO INFORMADO").toUpperCase();
+
+      const pecasMarcadas = Array.from(document.querySelectorAll("input[type='checkbox']:checked"))
+        .map(cb => cb.nextElementSibling.textContent);
+
+      const total = contadorTotal;
+      const marcados = pecasMarcadas.length;
+
+      const listaPecas = pecasMarcadas.length > 0 
+        ? "• " + pecasMarcadas.join('\n• ')
+        : "NENHUMA PEÇA VERIFICADA.";
+
+      let mensagem = `
+🔧 *RELATÓRIO DE INSPEÇÃO MECÂNICA* 🚗
+
+📅 *DATA:* ${data}
+👨‍🔧 *MECÂNICO:* ${mecanico}
+🚘 *VEÍCULO:* ${modelo}
+🔖 *PLACA:* ${placa}
+🔢 *KM:* ${km}
+👤 *CLIENTE:* ${cliente}
+
+✅ *PROGRESSO:* ${marcados}/${total} PEÇAS
+
+📋 *PEÇAS VERIFICADAS:*
+${listaPecas}
+
+✅ *STATUS:* VEÍCULO INSPECIONADO E LIBERADO COM SUCESSO.
+      `.trim().toUpperCase();
+
+      const url = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    document.getElementById("data").valueAsDate = new Date();
+    atualizarResumo();
+  </script>
+</body>
+</html>
